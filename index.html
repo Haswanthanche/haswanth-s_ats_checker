@@ -1,0 +1,990 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome Haswanth's ATS Checker</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+            overflow-x:hidden;
+            color:white;
+        }
+
+        .background{
+            position:fixed;
+            width:100%;
+            height:100%;
+            top:0;
+            left:0;
+
+            background:
+            radial-gradient(circle at 20% 20%,rgba(0,198,255,0.15),transparent 25%),
+            radial-gradient(circle at 80% 30%,rgba(0,255,153,0.12),transparent 25%),
+            radial-gradient(circle at 50% 80%,rgba(139,92,246,0.15),transparent 25%);
+
+            z-index:-1;
+        }
+
+        .navbar{
+            width:100%;
+            padding:25px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+
+            background:linear-gradient(
+            to right,
+            #00c6ff,
+            #00ff99);
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:30px;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#00c6ff;
+        }
+
+        .hero{
+            width:100%;
+            min-height:90vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:50px 8%;
+        }
+
+        .hero-container{
+            width:100%;
+            max-width:1300px;
+
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .hero-text h1{
+            font-size:65px;
+            line-height:1.2;
+            margin-bottom:25px;
+
+            background:linear-gradient(
+            to right,
+            #00c6ff,
+            #00ff99);
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .hero-text p{
+            font-size:20px;
+            line-height:1.8;
+            color:#d1d5db;
+            margin-bottom:35px;
+        }
+
+        .features{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .feature-box{
+            background:rgba(255,255,255,0.08);
+            padding:15px 20px;
+            border-radius:14px;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .upload-card{
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.1);
+            backdrop-filter:blur(15px);
+            border-radius:30px;
+            padding:45px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .upload-card h2{
+            text-align:center;
+            margin-bottom:15px;
+            font-size:35px;
+        }
+
+        .upload-card p{
+            text-align:center;
+            color:#d1d5db;
+            margin-bottom:20px;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .upload-box{
+            padding:25px;
+            border:2px dashed rgba(255,255,255,0.2);
+            border-radius:20px;
+            text-align:center;
+            background:rgba(255,255,255,0.03);
+        }
+
+        .job-box{
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+        }
+
+        .job-box textarea{
+            width:100%;
+            min-height:170px;
+            padding:14px 16px;
+            border-radius:14px;
+            border:none;
+            background:white;
+            color:black;
+            resize:vertical;
+            outline:none;
+        }
+
+        input[type="file"]{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:white;
+            color:black;
+        }
+
+        button{
+            padding:16px;
+            border:none;
+            border-radius:14px;
+
+            background:linear-gradient(
+            to right,
+            #00c6ff,
+            #0072ff);
+
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:translateY(-3px);
+        }
+
+        .result-card{
+            margin-top:22px;
+            padding:22px;
+            border-radius:20px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.12);
+            display:none;
+        }
+
+        .score-row{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:18px;
+            flex-wrap:wrap;
+            gap:15px;
+        }
+
+        .score-badge{
+            padding:12px 18px;
+            border-radius:999px;
+            font-weight:700;
+            background:#0ea5e9;
+        }
+
+        .bar{
+            width:100%;
+            height:14px;
+            background:rgba(255,255,255,0.1);
+            border-radius:999px;
+            overflow:hidden;
+            margin-bottom:25px;
+        }
+
+        .bar-fill{
+            height:100%;
+            width:0%;
+            background:linear-gradient(to right,#00c6ff,#00ff99);
+            transition:width 0.6s ease;
+        }
+
+        .result-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:15px;
+        }
+
+        .result-box{
+            background:rgba(255,255,255,0.05);
+            padding:16px;
+            border-radius:14px;
+        }
+
+        .result-box h4{
+            margin-bottom:10px;
+            color:#93c5fd;
+        }
+
+        .result-box ul{
+            margin-left:20px;
+            line-height:1.7;
+            color:#e5e7eb;
+        }
+
+        .footer{
+            text-align:center;
+            padding:30px;
+            color:#9ca3af;
+        }
+
+        @media(max-width:950px){
+
+            .hero-container{
+                grid-template-columns:1fr;
+            }
+
+            .hero-text{
+                text-align:center;
+            }
+
+            .features{
+                justify-content:center;
+            }
+
+            .hero-text h1{
+                font-size:45px;
+            }
+        }
+
+        @media(max-width:600px){
+
+            .hero-text h1{
+                font-size:34px;
+            }
+
+            .result-grid{
+                grid-template-columns:1fr;
+            }
+
+            .upload-card{
+                padding:30px 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Haswanth ATS Checker
+    </div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Features</a>
+        <a href="#">ATS</a>
+        <a href="#">Contact</a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-text">
+
+            <h1>
+                Welcome Haswanth's ATS Checker
+            </h1>
+
+            <p>
+                Upload your resume and compare it with a job description
+                using advanced ATS analysis including formatting checks,
+                grammar analysis, keyword matching, resume structure,
+                duplicate keyword detection and smart AI-like scoring.
+            </p>
+
+            <div class="features">
+
+                <div class="feature-box">
+                    ATS Score
+                </div>
+
+                <div class="feature-box">
+                    Grammar Check
+                </div>
+
+                <div class="feature-box">
+                    Resume Analysis
+                </div>
+
+                <div class="feature-box">
+                    Smart Suggestions
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="upload-card">
+
+            <h2>
+                Upload Resume
+            </h2>
+
+            <p>
+                Upload PDF Resume and Paste Job Description
+            </p>
+
+            <form id="atsForm">
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        id="resumeFile"
+                        accept=".pdf,.txt"
+                        required>
+
+                </div>
+
+                <div class="job-box">
+
+                    <textarea
+                        id="jobDesc"
+                        placeholder="Paste job description here..."
+                        required>
+                    </textarea>
+
+                </div>
+
+                <button type="submit">
+                    Check ATS Score
+                </button>
+
+            </form>
+
+            <div class="result-card"
+                 id="resultCard">
+
+                <div class="score-row">
+
+                    <h3>
+                        ATS Analysis Result
+                    </h3>
+
+                    <div class="score-badge"
+                         id="scoreBadge">
+
+                        0 / 100
+
+                    </div>
+
+                </div>
+
+                <div class="bar">
+                    <div class="bar-fill"
+                         id="scoreBar">
+                    </div>
+                </div>
+
+                <div class="result-grid">
+
+                    <div class="result-box">
+
+                        <h4>
+                            Matched Keywords
+                        </h4>
+
+                        <ul id="matchedList"></ul>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <h4>
+                            Missing Keywords
+                        </h4>
+
+                        <ul id="missingList"></ul>
+
+                    </div>
+
+                </div>
+
+                <div class="result-grid"
+                     style="margin-top:15px;">
+
+                    <div class="result-box">
+
+                        <h4>
+                            Resume Issues
+                        </h4>
+
+                        <ul id="issuesList"></ul>
+
+                    </div>
+
+                    <div class="result-box">
+
+                        <h4>
+                            Improvement Suggestions
+                        </h4>
+
+                        <ul id="suggestionsList"></ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="footer">
+    © 2026 Haswanth ATS Checker • Professional Resume Analyzer
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+<script>
+
+const commonWords = new Set([
+"a","an","the","and","or","but","if",
+"while","with","for","to","of","in",
+"on","at","by","from","as","is","are",
+"was","were","be","been","being",
+"this","that","these","those","it",
+"its","you","your","we","our","they",
+"their","i","me","my","he","she",
+"him","her","his","hers"
+]);
+
+const grammarMistakes = [
+"teh",
+"recieve",
+"manger",
+"experiance",
+"responsiblities",
+"developement",
+"langauge"
+];
+
+function cleanText(text){
+
+    return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\\s]/g,' ')
+    .replace(/\\s+/g,' ')
+    .trim();
+}
+
+function tokenize(text){
+
+    return cleanText(text)
+    .split(' ')
+    .filter(word =>
+        word &&
+        !commonWords.has(word) &&
+        word.length > 1
+    );
+}
+
+function getKeywords(jobDesc, topN = 25){
+
+    const freq = {};
+
+    tokenize(jobDesc).forEach(word=>{
+
+        freq[word] = (freq[word] || 0) + 1;
+
+    });
+
+    return Object.entries(freq)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0, topN)
+    .map(item=>item[0]);
+}
+
+function checkGrammar(text){
+
+    let mistakes = [];
+
+    grammarMistakes.forEach(word=>{
+
+        if(text.includes(word)){
+
+            mistakes.push(word);
+        }
+    });
+
+    return mistakes;
+}
+
+function duplicateKeywordCheck(text){
+
+    const words = tokenize(text);
+
+    const freq = {};
+
+    let duplicateCount = 0;
+
+    words.forEach(word=>{
+
+        freq[word] = (freq[word] || 0) + 1;
+
+        if(freq[word] > 15){
+
+            duplicateCount++;
+        }
+    });
+
+    return duplicateCount;
+}
+
+function calculateATS(resumeText, jobDesc){
+
+    let score = 0;
+
+    let issues = [];
+
+    let suggestions = [];
+
+    const cleanedResume = cleanText(resumeText);
+
+    const resumeTokens =
+    new Set(tokenize(cleanedResume));
+
+    const keywords =
+    getKeywords(jobDesc);
+
+    const matched =
+    keywords.filter(keyword =>
+        resumeTokens.has(keyword)
+    );
+
+    const missing =
+    keywords.filter(keyword =>
+        !resumeTokens.has(keyword)
+    );
+
+    // Keyword Score
+    const keywordScore =
+    Math.round(
+        (matched.length / keywords.length) * 40
+    );
+
+    score += keywordScore;
+
+    // Email Detection
+    const emailRegex = /\\S+@\\S+\\.\\S+/;
+
+    if(emailRegex.test(resumeText)){
+
+        score += 5;
+
+    } else {
+
+        issues.push("Professional email missing");
+
+        suggestions.push(
+            "Add professional email address"
+        );
+    }
+
+    // Phone Detection
+    const phoneRegex = /\\d{10}/;
+
+    if(phoneRegex.test(resumeText)){
+
+        score += 5;
+
+    } else {
+
+        issues.push("Phone number missing");
+
+        suggestions.push(
+            "Add valid phone number"
+        );
+    }
+
+    // Important Sections
+    const sections = [
+        "skills",
+        "experience",
+        "education",
+        "project",
+        "certification"
+    ];
+
+    sections.forEach(section=>{
+
+        if(cleanedResume.includes(section)){
+
+            score += 5;
+
+        } else {
+
+            issues.push(
+                `${section} section missing`
+            );
+
+            suggestions.push(
+                `Add ${section} section`
+            );
+        }
+    });
+
+    // Resume Length
+    const wordCount =
+    cleanedResume.split(' ').length;
+
+    if(wordCount >= 350){
+
+        score += 10;
+
+    } else {
+
+        issues.push(
+            "Resume content too short"
+        );
+
+        suggestions.push(
+            "Add more projects and achievements"
+        );
+    }
+
+    // Grammar Analysis
+    const grammarIssues =
+    checkGrammar(cleanedResume);
+
+    if(grammarIssues.length === 0){
+
+        score += 10;
+
+    } else {
+
+        score -= grammarIssues.length * 2;
+
+        issues.push(
+            `Grammar mistakes: ${grammarIssues.join(', ')}`
+        );
+
+        suggestions.push(
+            "Correct spelling and grammar mistakes"
+        );
+    }
+
+    // Duplicate Keywords
+    const duplicateCount =
+    duplicateKeywordCheck(cleanedResume);
+
+    if(duplicateCount > 3){
+
+        score -= 10;
+
+        issues.push(
+            "Keyword stuffing detected"
+        );
+
+        suggestions.push(
+            "Reduce repeated keywords"
+        );
+    }
+
+    // Formatting Check
+    const lines =
+    resumeText.split('\\n');
+
+    if(lines.length > 15){
+
+        score += 5;
+
+    } else {
+
+        issues.push(
+            "Poor resume structure/alignment"
+        );
+
+        suggestions.push(
+            "Use proper headings and spacing"
+        );
+    }
+
+    // ATS Friendly Check
+    if(
+        cleanedResume.includes('table') ||
+        cleanedResume.includes('|')
+    ){
+
+        score -= 5;
+
+        issues.push(
+            "ATS unfriendly formatting detected"
+        );
+
+        suggestions.push(
+            "Avoid tables and complex formatting"
+        );
+    }
+
+    // Normalize Score
+    if(score > 100){
+        score = 100;
+    }
+
+    if(score < 0){
+        score = 0;
+    }
+
+    return {
+        score,
+        matched,
+        missing,
+        issues,
+        suggestions
+    };
+}
+
+async function extractPDFText(file){
+
+    const arrayBuffer =
+    await file.arrayBuffer();
+
+    const pdf =
+    await pdfjsLib.getDocument({
+        data: arrayBuffer
+    }).promise;
+
+    let text = "";
+
+    for(let i = 1; i <= pdf.numPages; i++){
+
+        const page =
+        await pdf.getPage(i);
+
+        const content =
+        await page.getTextContent();
+
+        const strings =
+        content.items.map(
+            item => item.str
+        );
+
+        text += strings.join(" ");
+    }
+
+    return text;
+}
+
+function extractTXTText(file){
+
+    return new Promise((resolve,reject)=>{
+
+        const reader = new FileReader();
+
+        reader.onload =
+        e => resolve(e.target.result);
+
+        reader.onerror = reject;
+
+        reader.readAsText(file);
+
+    });
+}
+
+document
+.getElementById('atsForm')
+.addEventListener('submit',
+async function(e){
+
+    e.preventDefault();
+
+    const file =
+    document
+    .getElementById('resumeFile')
+    .files[0];
+
+    const jobDesc =
+    document
+    .getElementById('jobDesc')
+    .value
+    .trim();
+
+    if(!file){
+
+        alert('Please upload resume');
+
+        return;
+    }
+
+    if(!jobDesc){
+
+        alert('Please paste job description');
+
+        return;
+    }
+
+    let resumeText = "";
+
+    try{
+
+        if(file.type === 'application/pdf'){
+
+            resumeText =
+            await extractPDFText(file);
+
+        } else {
+
+            resumeText =
+            await extractTXTText(file);
+        }
+
+        const result =
+        calculateATS(
+            resumeText,
+            jobDesc
+        );
+
+        document
+        .getElementById('scoreBadge')
+        .textContent =
+        `${result.score} / 100`;
+
+        document
+        .getElementById('scoreBar')
+        .style.width =
+        `${result.score}%`;
+
+        document
+        .getElementById('matchedList')
+        .innerHTML =
+        result.matched.length
+
+        ? result.matched.map(
+            item =>
+            `<li>${item}</li>`
+        ).join('')
+
+        : '<li>No matched keywords</li>';
+
+        document
+        .getElementById('missingList')
+        .innerHTML =
+        result.missing.length
+
+        ? result.missing.map(
+            item =>
+            `<li>${item}</li>`
+        ).join('')
+
+        : '<li>No missing keywords</li>';
+
+        document
+        .getElementById('issuesList')
+        .innerHTML =
+        result.issues.length
+
+        ? result.issues.map(
+            item =>
+            `<li>${item}</li>`
+        ).join('')
+
+        : '<li>No major issues found</li>';
+
+        document
+        .getElementById('suggestionsList')
+        .innerHTML =
+        result.suggestions.length
+
+        ? result.suggestions.map(
+            item =>
+            `<li>${item}</li>`
+        ).join('')
+
+        : '<li>Resume looks good</li>';
+
+        document
+        .getElementById('resultCard')
+        .style.display =
+        'block';
+
+        document
+        .getElementById('resultCard')
+        .scrollIntoView({
+            behavior:'smooth'
+        });
+
+    } catch(error){
+
+        console.error(error);
+
+        alert(
+            'Unable to process resume'
+        );
+    }
+
+});
+
+</script>
+
+</body>
+</html>
